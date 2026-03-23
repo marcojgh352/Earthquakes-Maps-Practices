@@ -23,6 +23,16 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 | 7+        | #d11aff (magenta) |
 */
 
+function getColor(mag) {
+  if (mag >= 7) return "#d11aff";
+  if (mag >= 6) return "#ff1a1a";
+  if (mag >= 5) return "#f89c1c";
+  if (mag >= 4) return "#f2c300";
+  if (mag >= 3) return "#f2e600";
+  if (mag >= 2) return "#8a8f1a";
+  if (mag >= 1) return "#1a8f1a";
+  return "#cccccc";
+};
 
 async function getData() {
   try {
@@ -51,8 +61,10 @@ async function getData() {
 getData().then(data => {
   data.forEach(eq => {
     L.circleMarker([eq.lat, eq.lng], {
-      radius: eq.magnitude * 4, 
-      fillOpacity: 0.5
+      radius: eq.magnitude * 5, 
+      fillOpacity: 0.5,
+      fillColor: getColor(eq.magnitude),
+      color: getColor(eq.magnitude)
       
     })
     .addTo(map)
