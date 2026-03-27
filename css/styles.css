@@ -1,4 +1,157 @@
-#map1 {
-    height: 500px;
-    width: 100%;
+:root {
+  --bg-color: #0b1020;
+  --card-color: #18233a;
+  --input-color: #10192b;
+  --text-color: #f3f7ff;
+  --soft-text: #b8c7e0;
+  --border-color: #2a3d63;
+
+  --button-color: #38bdf8;
+  --button-hover: #0ea5e9;
+
+  --danger-color: #fb7185;
+  --danger-hover: #f43f5e;
+
+  --favorite-color: #fbbf24;
+  --favorite-hover: #f59e0b;
+}
+@font-face {
+  font-family: Rubik;
+  src: url(../assets/Rubik.ttf);
+}
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(180deg, #0b1020 0%, #111827 100%);
+  color: var(--text-color);
+  font-family: Rubik;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: var(--soft-text);
+  margin-bottom: 20px;
+}
+
+.auth-box,
+.map-section {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.maps-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#map1,
+#map2 {
+  width: 100%;
+  height: 500px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+#filters,
+#topButtons,
+.button-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+
+.button-row {
+  margin-top: 10px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--input-color);
+  color: var(--text-color);
+}
+
+label {
+  width: 100%;
+  color: var(--soft-text);
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--button-color);
+  color: #00111a;
+  font-weight: bold;
+}
+
+button:hover {
+  background: var(--button-hover);
+}
+
+#logoutBtn {
+  background: var(--danger-color);
+  color: white;
+}
+
+#logoutBtn:hover {
+  background: var(--danger-hover);
+}
+
+.favorite-btn {
+  background: var(--favorite-color);
+  color: #2b1800;
+}
+
+.favorite-btn:hover {
+  background: var(--favorite-hover);
+}
+
+.delete-btn {
+  background: var(--danger-color);
+  color: white;
+}
+
+.delete-btn:hover {
+  background: var(--danger-hover);
+}
+
+#loader {
+  display: none;
+  margin: 15px 0;
+  padding: 10px;
+  background: #1d4ed8;
+  color: white;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #13203a;
+  color: white;
+}
+
+@media (max-width: 1000px) {
+  .maps-container {
+    grid-template-columns: 1fr;
+  }
+
+  #map1,
+  #map2 {
+    height: 420px;
+  }
 }

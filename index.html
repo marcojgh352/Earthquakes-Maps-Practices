@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>¡Tus terremotos!</title>
+    <title>Earthquake Viewer</title>
+
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -11,17 +12,90 @@
       crossorigin=""
     />
 
-    <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <div id="map1"></div>
+    <h1>Earthquake Viewer</h1>
+    <p class="subtitle">Leaflet + USGS API + Firebase</p>
+
+    <div class="auth-box">
+      <h2>User Authentication</h2>
+
+      <input type="email" id="emailInput" placeholder="Email" />
+      <input type="password" id="passwordInput" placeholder="Password" />
+      <input
+        type="password"
+        id="confirmPasswordInput"
+        placeholder="Confirm password"
+      />
+
+      <div class="button-row">
+        <button id="registerBtn">Register</button>
+        <button id="loginBtn">Login</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+
+      <p id="authStatus">Not logged in</p>
+    </div>
+
+    <div id="loader">Loading...</div>
+
+    <div class="maps-container">
+      <div class="map-section">
+        <h2>Map 1: API and Favorites</h2>
+
+        <div id="topButtons">
+          <button id="showApiBtn">Show API earthquakes</button>
+          <button id="showFavoritesBtn">Show favorites</button>
+        </div>
+
+        <div id="map1"></div>
+      </div>
+
+      <div class="map-section">
+        <h2>Map 2: Filters</h2>
+
+        <div id="filters">
+          <label for="minMagnitude">Min Magnitude</label>
+          <input
+            type="number"
+            id="minMagnitude"
+            step="0.1"
+            min="0"
+            max="10"
+            placeholder="e.g. 2.5"
+          />
+
+          <label for="maxMagnitude">Max Magnitude</label>
+          <input
+            type="number"
+            id="maxMagnitude"
+            step="0.1"
+            min="0"
+            max="10"
+            placeholder="e.g. 6.0"
+          />
+
+          <label for="startDate">Start Date</label>
+          <input type="date" id="startDate" />
+
+          <label for="endDate">End Date</label>
+          <input type="date" id="endDate" />
+
+          <button id="clearFiltersBtn">Clear Filters</button>
+        </div>
+
+        <div id="map2"></div>
+      </div>
+    </div>
 
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <script src="script.js"></script>
+
+    <script type="module" src="./js/script.js"></script>
   </body>
 </html>
